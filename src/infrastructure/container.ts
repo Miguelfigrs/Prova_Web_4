@@ -8,6 +8,7 @@ import { ConfirmarPresenca } from "@/application/casos-de-uso/ConfirmarPresenca"
 import { ConsultarHorariosLivres } from "@/application/casos-de-uso/ConsultarHorariosLivres";
 import { ListarMeusAgendamentos } from "@/application/casos-de-uso/ListarMeusAgendamentos";
 import { ListarNotificacoes } from "@/application/casos-de-uso/ListarNotificacoes";
+import { ListarPacientes } from "@/application/casos-de-uso/ListarPacientes";
 import { ListarProfissionais } from "@/application/casos-de-uso/ListarProfissionais";
 import { MarcarFalta } from "@/application/casos-de-uso/MarcarFalta";
 import { MarcarRealizado } from "@/application/casos-de-uso/MarcarRealizado";
@@ -98,6 +99,7 @@ export function criarContainer(opcoes: OpcoesContainer) {
       obterAgendamentoPorId: new ObterAgendamentoPorId(deps),
       anexarPedidoMedico: new AnexarPedidoMedico(deps),
       listarNotificacoes: new ListarNotificacoes({ historico: notificador }),
+      listarPacientes: new ListarPacientes(deps),
     },
   };
 }
