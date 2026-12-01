@@ -37,12 +37,21 @@ com opções e uma recomendação, sem escrever código de negócio.
 
 _(Decisões do usuário e casos de erro da IA serão registrados nas próximas fases.)_
 
-### Respostas do usuário (parciais)
+### Respostas do usuário
 1A (exatamente 24h = gratuito) · 2B (`Math.floor`) · 3a-B (reagendamento < 24h cobra 30%) ·
 3b-A (novo horário passa pelo validador de conflito) · 4: falta cobra **50%** (opção nova do
 usuário) · 5A (exceções tipadas) · código da prova **2** · 8A (`MarcarRealizado`) ·
 9A (`valorConsulta` + `valorExame`) · 10A (`FALTOU` a partir de `AGENDADO`/`CONFIRMADO`;
-não cancela após o horário).
+não cancela após o horário) · 11A (reagendar `CONFIRMADO` volta a `AGENDADO`) · 12A (2h exatas
+permitidas) · 13A (recusa horário <= agora) · 14 (paciente e recepcionista agendam) · 15a-A
+(só metadados) · 15b-B (MIME + extensão + bytes `%PDF`) · 18 (offset fixo -03:00) · 4b (falta
+50% com `Math.floor`) · 6A (sessão em `localStorage` + guard) · 16A (profissionais e agendamentos
+via HTTP) · 17A (corpo JSON base64url) · 19A (paciente vê as suas; recepção vê todas) · 20A
+(commits `test:`/`feat:` com pausa) · ZIP `av04-miguel-figueiredo`.
+
+**Erro de condução da IA:** a IA renumerou as perguntas na segunda rodada (1..13) enquanto o
+usuário respondia pela numeração original (1..20); a resposta "6" foi lida errado (era o código
+da prova) e o ponto da sessão ficou sem resposta. Corrigido refazendo as perguntas como botões.
 
 ## Setup — problemas encontrados com a sugestão inicial da IA
 - **`create-next-app .` falhou**: o nome da pasta (`Prova_Web_4`) viola as regras de nome do npm.
