@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
+import { DashboardTela } from "@/presentation/telas/DashboardTela";
+
+export const metadata: Metadata = { title: "Início", description: "Resumo e atalhos da ClínicaVida." };
+
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="text-2xl font-semibold">ClínicaVida</h1>
-    </main>
+    <>
+      <h1 className="text-2xl font-semibold">Painel da ClínicaVida</h1>
+      <DashboardTela />
+    </>
   );
 }
