@@ -1,0 +1,24 @@
+services:
+  web:
+    build:
+      context: .
+      # NEXT_PUBLIC_* precisam existir no BUILD (são embutidas no JS do navegador).
+      args:
+        NEXT_PUBLIC_DATA_SOURCE: ${NEXT_PUBLIC_DATA_SOURCE:-local}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    image: av04-clinicavida:latest
+    # Variáveis de execução (ex.: ASSINATURA_SECRET) vêm do .env (cp .env.example .env).
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ASSINATURA_SECRET: ${ASSINATURA_SECRET:-demo-segredo-av04-troque-em-producao}
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped

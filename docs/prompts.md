@@ -35,7 +35,6 @@ com opções e uma recomendação, sem escrever código de negócio.
 18. Fuso: offset fixo `-03:00` para converter `Horario` em instante.
 19. Visibilidade de `/notificacoes` por perfil.
 
-_(Decisões do usuário e casos de erro da IA serão registrados nas próximas fases.)_
 
 ### Respostas do usuário
 1A (exatamente 24h = gratuito) · 2B (`Math.floor`) · 3a-B (reagendamento < 24h cobra 30%) ·
@@ -60,3 +59,35 @@ da prova) e o ponto da sessão ficou sem resposta. Corrigido refazendo as pergun
   `npm ci`". Removido; usamos a pilha de fontes do sistema.
 - **`LayoutProps<"/">`** só existe após o Next gerar tipos em `.next/`; `npm run typecheck` numa
   máquina limpa falhava. Trocado por `Readonly<{ children: ReactNode }>`.
+
+## Fases 1 a 6 — prompts principais
+
+| Fase | Prompt (resumo) | Resultado |
+|---|---|---|
+| 1 | "Entregue os testes do domínio (RED), aguarde, depois a implementação (GREEN)." | `test:` 13a5d5c → `feat:` 6e1a9a2 (110 testes) |
+| 2 | "Pode seguir" — fakes + testes dos casos de uso, depois DTOs e casos de uso. | `test:` 24a9480 → `feat:` 130a1ec |
+| 3 | Infra: localStorage + Zod, HTTP, hash, seed, container, route handlers HMAC. | `test:` 73d06d1 → `feat:` db6c1d2 |
+| 4/5 | Formulários (Testing Library) e rotas Next 16. | `test:` f1cdb34 → `feat:` 1722061 → `feat:` cdb9869 |
+| 6 | Docker, README, checklist. | build, cobertura e fluxo E2E verificados |
+
+## Revisão crítica — casos concretos em que a IA errou, inventou ou decidiu sozinha
+
+1. **Decidiu sozinha três regras temporais** ao escrever os testes da Fase 1: recusar reagendamento após o
+   início do horário, recusar `FALTOU` exatamente no início e permitir `REALIZADO` a partir do início.
+   Nada disso estava no enunciado nem nas respostas. **Correção:** o usuário exigiu confirmação; a IA
+   perguntou antes do GREEN e as três viraram linhas da seção Decisões do README.
+2. **API desatualizada do Next.js:** a IA ia escrever `error.tsx` com `reset()` (Next 13–15). A documentação
+   instalada (`node_modules/next/dist/docs`) mostra que no Next 16.4 o boundary recebe `error: unknown` e
+   `retry()`. **Correção:** conferido na doc local antes de escrever.
+3. **Dockerfile copiado de template antigo:** a IA incluiu `apk add --no-cache libc6-compat`, que é
+   desnecessário no Next 16 (SWC tem binário musl) e quebra a build sem acesso ao CDN do Alpine.
+   **Correção:** linha removida; a imagem só precisa do registro npm no `npm ci`.
+4. **Renumeração das perguntas** (já descrita acima): respostas foram associadas ao item errado.
+   **Correção:** perguntas refeitas uma a uma, em botões.
+5. **Contrato HTTP mínimo sem preços:** `GET /profissionais` só garante `{ id, nome, especialidade }`, mas o
+   domínio exige valores. A IA **decidiu sozinha** aceitar `valorConsultaCentavos`/`valorExameCentavos`
+   opcionais com padrão `0` e usar `POST /agendamentos` como upsert por id (mais `GET /agendamentos[/:id]`).
+   **Ação:** documentado no README (Arquitetura) para revisão do usuário; protegido por
+   `repositorios-http.test.ts`.
+6. **Seletor de teste E2E errado:** o script Playwright usou `getByRole('alert')`, que também casa com o
+   `__next-route-announcer__` do Next. **Correção:** seletor restrito a `main [role=alert]`.
