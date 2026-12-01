@@ -36,3 +36,18 @@ com opções e uma recomendação, sem escrever código de negócio.
 19. Visibilidade de `/notificacoes` por perfil.
 
 _(Decisões do usuário e casos de erro da IA serão registrados nas próximas fases.)_
+
+### Respostas do usuário (parciais)
+1A (exatamente 24h = gratuito) · 2B (`Math.floor`) · 3a-B (reagendamento < 24h cobra 30%) ·
+3b-A (novo horário passa pelo validador de conflito) · 4: falta cobra **50%** (opção nova do
+usuário) · 5A (exceções tipadas) · código da prova **2** · 8A (`MarcarRealizado`) ·
+9A (`valorConsulta` + `valorExame`) · 10A (`FALTOU` a partir de `AGENDADO`/`CONFIRMADO`;
+não cancela após o horário).
+
+## Setup — problemas encontrados com a sugestão inicial da IA
+- **`create-next-app .` falhou**: o nome da pasta (`Prova_Web_4`) viola as regras de nome do npm.
+  Corrigido gerando em pasta temporária e copiando; `name` ajustado para `av04-clinicavida`.
+- **`next/font/google` no layout gerado** baixa fontes no build — violaria a regra "offline após
+  `npm ci`". Removido; usamos a pilha de fontes do sistema.
+- **`LayoutProps<"/">`** só existe após o Next gerar tipos em `.next/`; `npm run typecheck` numa
+  máquina limpa falhava. Trocado por `Readonly<{ children: ReactNode }>`.
